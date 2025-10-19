@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - VITE_GOOGLE_APPS_SCRIPT_URL=${VITE_GOOGLE_APPS_SCRIPT_URL}
+      - VITE_ADMIN_USERNAME=${VITE_ADMIN_USERNAME}
+      - VITE_ADMIN_PASSWORD=${VITE_ADMIN_PASSWORD}
+    stdin_open: true
+    tty: true
